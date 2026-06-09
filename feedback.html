@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#ff9966,#ff5e62);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .feedback-box{
+            width:650px;
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#111827;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#6b7280;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-weight:600;
+            color:#374151;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:14px;
+            border:1px solid #d1d5db;
+            border-radius:12px;
+            font-size:15px;
+            outline:none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border-color:#ff5e62;
+        }
+
+        textarea{
+            resize:none;
+            height:120px;
+        }
+
+        .stars{
+            text-align:center;
+            margin:20px 0;
+        }
+
+        .star{
+            font-size:38px;
+            color:#d1d5db;
+            cursor:pointer;
+            transition:0.2s;
+            user-select:none;
+        }
+
+        .star.active{
+            color:#fbbf24;
+        }
+
+        .emoji-section{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            margin-bottom:20px;
+        }
+
+        .emoji{
+            font-size:35px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .emoji:hover{
+            transform:scale(1.15);
+        }
+
+        .submit-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:#16a34a;
+            color:white;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+            background:#15803d;
+        }
+
+        .footer-note{
+            margin-top:15px;
+            text-align:center;
+            color:#6b7280;
+            font-size:13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="feedback-box">
+
+    <h1>⭐ Customer Feedback</h1>
+
+    <p class="subtitle">
+        Tell us about your experience with our food and delivery service.
+    </p>
+
+    <form action="/submit_feedback" method="POST">
+
+        <div class="form-group">
+            <label>Your Name</label>
+            <input
+                type="text"
+                name="customer_name"
+                placeholder="Enter your name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input
+                type="text"
+                name="mobile"
+                placeholder="Enter mobile number"
+                maxlength="10"
+                required>
+        </div>
+
+        <label>Rate Your Experience</label>
+
+        <div class="stars">
+            <span class="star" onclick="rate(1)">★</span>
+            <span class="star" onclick="rate(2)">★</span>
+            <span class="star" onclick="rate(3)">★</span>
+            <span class="star" onclick="rate(4)">★</span>
+            <span class="star" onclick="rate(5)">★</span>
+        </div>
+
+        <input type="hidden" id="rating" name="rating" value="5">
+
+        <div class="emoji-section">
+            <span class="emoji">😡</span>
+            <span class="emoji">😕</span>
+            <span class="emoji">🙂</span>
+            <span class="emoji">😄</span>
+            <span class="emoji">🤩</span>
+        </div>
+
+        <div class="form-group">
+            <label>Your Feedback</label>
+            <textarea
+                name="feedback"
+                placeholder="Write your valuable feedback here..."
+                required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Would you recommend us?</label>
+
+            <select name="recommend">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Feedback
+        </button>
+
+    </form>
+
+    <div class="footer-note">
+        Thank you for helping us improve ❤️
+    </div>
+
+</div>
+
+<script>
+
+function rate(num){
+
+    document.getElementById("rating").value = num;
+
+    let stars = document.querySelectorAll(".star");
+
+    stars.forEach((star,index)=>{
+
+        if(index < num){
+            star.classList.add("active");
+        } else {
+            star.classList.remove("active");
+        }
+
+    });
+}
+
+rate(5);
+
+</script>
+
+</body>
+</html>

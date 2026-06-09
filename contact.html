@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#0f0f0f;
+            color:white;
+            margin:0;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            padding:15px;
+            background:#111;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+        }
+
+        .container{
+            max-width:500px;
+            margin:50px auto;
+            background:#1c1c1c;
+            padding:20px;
+            border-radius:12px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:none;
+            border-radius:6px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#ff4d4d;
+            border:none;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#e60000;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="admin.html">⚙️ Admin</a>
+    <a href="contact.html">📞 Contact Us</a>
+</div>
+
+<!-- CONTACT FORM -->
+<div class="container">
+
+    <h2>📞 Customer Support</h2>
+    <p>Submit your issue and we will respond soon.</p>
+
+    <form action="/submit_ticket" method="POST">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="subject" placeholder="Issue Subject" required>
+        <textarea name="message" placeholder="Describe your issue..." required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

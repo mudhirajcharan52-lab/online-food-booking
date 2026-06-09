@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Order Receipt</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .receipt{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#ff6600;
+        }
+
+        .line{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        .total{
+            font-size:24px;
+            color:green;
+            font-weight:bold;
+        }
+
+        hr{
+            margin:20px 0;
+        }
+
+        .thank{
+            text-align:center;
+            margin-top:30px;
+            color:#555;
+        }
+
+        .btn{
+            display:block;
+            width:200px;
+            margin:30px auto 0;
+            text-align:center;
+            background:#ff6600;
+            color:white;
+            padding:12px;
+            border-radius:8px;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>🍽️ Foodie Hub Receipt</h1>
+
+    <hr>
+
+    <div class="line">
+        <strong>Order ID:</strong> #{{ order_id }}
+    </div>
+
+    <div class="line">
+        <strong>Mobile Number:</strong> {{ mobile }}
+    </div>
+
+    <div class="line">
+        <strong>Items Ordered:</strong><br><br>
+
+        {% for item in items %}
+            • {{ item[0] }} - ₹{{ item[1] }} <br>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <div class="line total">
+        Total Amount: ₹{{ total }}
+    </div>
+
+    <div class="thank">
+        ✅ Order Confirmed Successfully <br>
+        Thank You For Ordering ❤️
+    </div>
+
+    <a href="/" class="btn">
+        Back To Home
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Order</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: 60px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Edit Order</h2>
+
+<form method="POST">
+    <input type="text" name="name" value="{{ order[1] }}" required>
+    <input type="number" name="price" value="{{ order[2] }}" required>
+
+    <button type="submit">Update</button>
+</form>
+
+</div>
+
+</body>
+</html>

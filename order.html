@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            text-align: center;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .box {
+            background: white;
+            color: black;
+            width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .order-id {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff5e62;
+        }
+
+        .total {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: green;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .home {
+            margin-top: 15px;
+            display: inline-block;
+            color: #ff5e62;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* POPUP BACKGROUND */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        /* POPUP BOX */
+        .popup-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .popup-box h2 {
+            color: #16a34a;
+        }
+
+        .popup-box button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #0f172a;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🎉 Order Confirmed!</h1>
+
+    <p class="order-id">Order Number: #{{ order_id }}</p>
+    <p class="total">
+    📱 Mobile Number: {{ mobile }}
+</p>
+
+<p class="total">
+    💰 Total Amount: ₹{{ total }}
+</p>
+
+
+
+    <h3>💳 Select Payment Method</h3>
+
+ <form action="/confirm_payment" method="POST">
+
+    <select name="payment" id="payment" onchange="showPaymentFields()" required>
+        <option value="">Select Payment Method</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Card Payment</option>
+    </select>
+
+    <!-- UPI DETAILS -->
+
+    <div id="upiSection" style="display:none;">
+
+        <input type="text"
+               name="upi_id"
+               placeholder="Enter UPI ID"
+               style="width:100%;padding:10px;margin-top:10px;">
+
+        <select name="upi_app"
+                style="width:100%;padding:10px;margin-top:10px;">
+
+            <option>PhonePe</option>
+            <option>Google Pay</option>
+            <option>Paytm</option>
+
+        </select>
+
+    </div>
+
+    <!-- CARD DETAILS -->
+
+    <div id="cardSection" style="display:none;">
+
+        <input type="text"
+               name="card_number"
+               placeholder="Card Number"
+               maxlength="16"
+               style="width:100%;padding:10px;margin-top:10px;">
+
+        <input type="text"
+               name="card_holder"
+               placeholder="Card Holder Name"
+               style="width:100%;padding:10px;margin-top:10px;">
+
+        <input type="text"
+               name="expiry"
+               placeholder="MM/YY"
+               style="width:100%;padding:10px;margin-top:10px;">
+
+        <input type="password"
+               name="cvv"
+               placeholder="CVV"
+               maxlength="3"
+               style="width:100%;padding:10px;margin-top:10px;">
+
+        <select name="bank"
+                style="width:100%;padding:10px;margin-top:10px;">
+
+            <option>SBI</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Kotak Mahindra Bank</option>
+
+        </select>
+
+    </div>
+
+    <button type="submit">Confirm Payment</button>
+
+</form>
+
+    <a href="/" class="home">🏠 Back to Menu</a>
+</div>
+
+<!-- 🔥 PAYMENT SUCCESS POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <h2>🎉 Payment Successful</h2>
+        <p>Your order has been placed successfully!</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<!-- ✅ ONLY ADDED SCRIPT (NO OTHER CHANGES) -->
+<script>
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+
+    // Safe variable coming from Flask
+    var paymentStatus = "{{ payment_status }}";
+
+    window.onload = function () {
+        if (paymentStatus === "success") {
+            document.getElementById("popup").style.display = "flex";
+        }
+    };
+</script>
+<script>
+
+function showPaymentFields(){
+
+    var payment =
+        document.getElementById("payment").value;
+
+    document.getElementById("upiSection").style.display =
+        payment === "UPI" ? "block" : "none";
+
+    document.getElementById("cardSection").style.display =
+        payment === "Card" ? "block" : "none";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+var paymentStatus = "{{ payment_status }}";
+
+window.onload = function () {
+
+    if (paymentStatus === "success") {
+
+        document.getElementById("popup").style.display = "flex";
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>

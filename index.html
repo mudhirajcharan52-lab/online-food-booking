@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie Hub</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f5f5;
+            color:#333;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 50px;
+            background:linear-gradient(to right,#8b0000,#d62828);
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:700;
+            color:white;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#ffd166;
+        }
+
+        .user-badge{
+            background: rgba(255,255,255,0.2);
+            padding:8px 14px;
+            border-radius:30px;
+            color:white;
+            font-weight:600;
+            backdrop-filter: blur(5px);
+        }
+
+        .login-inline{
+            display:flex;
+            gap:8px;
+            align-items:center;
+        }
+
+        .login-inline input{
+            padding:8px 12px;
+            border-radius:20px;
+            border:none;
+            outline:none;
+            width:180px;
+        }
+
+        .login-inline button{
+            padding:8px 14px;
+            border-radius:20px;
+            border:none;
+            background:#ffd166;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .login-inline button:hover{
+            background:#ffb703;
+            transform:scale(1.05);
+        }
+
+        .hero{
+            height:85vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1701579231305-d84d8af9a3fd?q=80&w=1600&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        .hero-content h1{
+            font-size:70px;
+            margin-bottom:15px;
+        }
+
+        .hero-content p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .hero-content button{
+            padding:14px 35px;
+            border:none;
+            border-radius:40px;
+            background:#ff4d4d;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .hero-content button:hover{
+            background:#ff1e1e;
+            transform:scale(1.05);
+        }
+        .menu-title{
+    text-align:center;
+    margin:40px 0 15px;
+    font-size:32px;
+    color:#222;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px 40px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.card-content h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">Foodie Hub</div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/admin">Admin</a>
+        <a href="/feedback">⭐ Feedback</a>
+{% if session.get('logged_in') %}
+
+<span class="user-badge">👤 Logged In</span>
+
+<a href="/logout">Logout</a>
+
+{% elif session.get('otp_sent') %}
+
+<form action="/verify_inline" method="POST" class="login-inline">
+
+    <input
+        type="text"
+        name="otp"
+        placeholder="Enter OTP"
+        required
+    >
+
+    <button type="submit">
+        Verify OTP
+    </button>
+
+</form>
+
+{% else %}
+
+<form action="/login_inline" method="POST" class="login-inline">
+
+    <input
+        type="text"
+        name="contact"
+        placeholder="Mobile / Email"
+        required
+    >
+
+    <button type="submit">
+        Send OTP
+    </button>
+
+</form>
+
+{% endif %}
+
+    </div>
+
+</div>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Royal Dum Biryani</h1>
+
+        <p>Experience Premium Restaurant Taste At Home</p>
+
+        <a href="#menu">
+            <button>Order Now</button>
+        </a>
+
+    </div>
+
+</section>
+<style>
+
+.offers{
+    padding:60px 40px;
+    background:#fff4e6;
+    text-align:center;
+}
+
+.offers h2{
+    margin-bottom:40px;
+    font-size:40px;
+    color:#b31217;
+}
+
+.offer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.offer-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.offer-card:hover{
+    transform:translateY(-10px);
+}
+
+.offer-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.offer-card h3{
+    color:#d62828;
+    margin-bottom:10px;
+}
+
+.offer-card h2{
+    margin-top:10px;
+    color:green;
+}
+
+.premium-offer{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    justify-content:center;
+    padding:60px;
+    background:#111;
+    color:white;
+    border-radius:20px;
+    margin:40px;
+}
+
+.offer-content h1{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.offer-price{
+    font-size:30px;
+    margin:10px 0;
+    color:#ffd166;
+}
+
+.offer-price span{
+    text-decoration:line-through;
+    font-size:18px;
+    margin-left:10px;
+    color:#ccc;
+}
+
+.offer-code{
+    margin:10px 0;
+    font-size:18px;
+}
+
+</style>
+
+<section class="offers">
+
+    <div class="premium-offer">
+
+        <div class="offer-image"></div>
+
+        <div class="offer-content">
+
+            <h4>🔥 LIMITED TIME OFFER</h4>
+
+            <h1>Special Family Biryani</h1>
+
+            <p>
+                Enjoy Premium Family Pack with Free Coke,
+                Starter and Dessert Included.
+                Perfect For Weekend Parties &
+                Family Gatherings.
+            </p>
+
+            <div class="offer-price">
+                ₹999 <span>₹1499</span>
+            </div>
+
+            <div class="offer-code">
+                Use Code : <strong>FAMILY50</strong>
+            </div>
+
+            <button>
+                Order Now 🍽️
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="offers">
+
+    <h2>🔥 Special Offers</h2>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+
+            <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1200">
+
+            <h3>🍗 Family Combo</h3>
+
+            <p>Free Coke + Starter Included</p>
+
+            <h2>₹499</h2>
+
+        </div>
+
+        <div class="offer-card">
+
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200">
+
+            <h3>🎉 Weekend Offer</h3>
+
+            <p>30% OFF On Orders Above ₹999</p>
+
+            <h2>FOOD30</h2>
+
+        </div>
+
+        <div class="offer-card">
+
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200">
+
+            <h3>🥤 Free Mojito</h3>
+
+            <p>On Chicken Family Pack</p>
+
+            <h2>Today Only</h2>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ⭐ STARTERS -->
+
+<h2 class="menu-title" id="menu">🥗 Starters</h2>
+
+<div class="container">
+
+{% for item in items %}
+{% if item[1] in [
+'Chicken 65',
+'Paneer Tikka',
+'Chilli Chicken',
+'Veg Spring Rolls',
+'Spring Rolls'
+] %}
+
+<div class="card">
+
+    <img src="{{ item[4] }}" alt="{{ item[1] }}">
+
+    <div class="card-content">
+
+        <h3>{{ item[1] }}</h3>
+
+        <p class="price">₹{{ item[2] }}</p>
+
+        <form action="/add" method="POST">
+
+            <input
+                type="hidden"
+                name="name"
+                value="{{ item[1] }}"
+            >
+
+            <input
+                type="hidden"
+                name="price"
+                value="{{ item[2] }}"
+            >
+
+            <div style="margin:10px 0;">
+
+                <label><b>Quantity:</b></label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    style="
+                        width:60px;
+                        padding:8px;
+                        border-radius:8px;
+                        border:1px solid #ff5252;
+                        text-align:center;
+                    "
+                >
+
+            </div>
+
+            <button type="submit">
+                🛒 Add to Cart
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+<!-- 🍛 MAIN COURSE -->
+
+<h2 class="menu-title">🍛 Main Course</h2>
+
+<div class="container">
+
+{% for item in items %}
+{% if item[1] in [
+'Chicken Biryani',
+'Mutton Biryani',
+'Veg Biryani',
+'Egg Biryani',
+'Prawns Biryani',
+'Paneer Biryani',
+'Special Family Biryani',
+'Butter Chicken',
+'Dal Tadka',
+'Biryani'
+] %}
+
+<div class="card">
+
+    <img src="{{ item[4] }}" alt="{{ item[1] }}">
+
+    <div class="card-content">
+
+        <h3>{{ item[1] }}</h3>
+
+        <p class="price">₹{{ item[2] }}</p>
+
+        <form action="/add" method="POST">
+
+            <input
+                type="hidden"
+                name="name"
+                value="{{ item[1] }}"
+            >
+
+            <input
+                type="hidden"
+                name="price"
+                value="{{ item[2] }}"
+            >
+
+            <div style="margin:10px 0;">
+
+                <label><b>Quantity:</b></label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    style="
+                        width:60px;
+                        padding:8px;
+                        border-radius:8px;
+                        border:1px solid #ff5252;
+                        text-align:center;
+                    "
+                >
+
+            </div>
+
+            <button type="submit">
+                🛒 Add to Cart
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+<!-- 🍹 MOCKTAILS -->
+
+<h2 class="menu-title">🍹 Mocktails & Soft Drinks</h2>
+
+<div class="container">
+
+{% for item in items %}
+{% if item[1] in [
+'Mint Mojito',
+'Blue Lagoon',
+'Orange Juice',
+'Coke'
+] %}
+
+<div class="card">
+
+    <img src="{{ item[4] }}" alt="{{ item[1] }}">
+
+    <div class="card-content">
+
+        <h3>{{ item[1] }}</h3>
+
+        <p class="price">₹{{ item[2] }}</p>
+
+        <form action="/add" method="POST">
+
+            <input
+                type="hidden"
+                name="name"
+                value="{{ item[1] }}"
+            >
+
+            <input
+                type="hidden"
+                name="price"
+                value="{{ item[2] }}"
+            >
+
+            <div style="margin:10px 0;">
+
+                <label><b>Quantity:</b></label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    style="
+                        width:60px;
+                        padding:8px;
+                        border-radius:8px;
+                        border:1px solid #ccc;
+                        text-align:center;
+                    "
+                >
+
+            </div>
+
+            <button type="submit">
+                🛒 Add to Cart
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+<!-- 🍰 DESSERTS -->
+
+<h2 class="menu-title">🍰 Desserts</h2>
+
+<div class="container">
+
+{% for item in items %}
+{% if item[1] in [
+'Chocolate Brownie',
+'Ice Cream Sundae'
+] %}
+
+<div class="card">
+
+    <img src="{{ item[4] }}" alt="{{ item[1] }}">
+
+    <div class="card-content">
+
+        <h3>{{ item[1] }}</h3>
+
+        <p class="price">₹{{ item[2] }}</p>
+
+        <form action="/add" method="POST">
+
+            <input
+                type="hidden"
+                name="name"
+                value="{{ item[1] }}"
+            >
+
+            <input
+                type="hidden"
+                name="price"
+                value="{{ item[2] }}"
+            >
+
+            <div style="margin:10px 0;">
+
+                <label><b>Quantity:</b></label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    style="
+                        width:60px;
+                        padding:8px;
+                        border-radius:8px;
+                        border:1px solid #ccc;
+                        text-align:center;
+                    "
+                >
+
+            </div>
+
+            <button type="submit">
+                🛒 Add to Cart
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+<section style="
+padding:50px;
+text-align:center;
+background:#fff;
+margin-top:40px;
+">
+
+    <h2>⭐ Enjoyed Your Meal?</h2>
+
+    <p>
+        Share your experience and help us improve.
+    </p>
+
+    <br>
+
+    <a href="/feedback">
+        <button style="
+        padding:15px 30px;
+        background:#ff6600;
+        color:white;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        font-size:16px;
+        ">
+            Give Feedback
+        </button>
+    </a>
+
+</section>
+<footer>
+
+    <h3>🍽️ Foodie Hub</h3>
+
+    <p>Premium Restaurant Experience With Delicious Food ❤️</p>
+
+</footer>
+
+<section class="contact-us" id="contact">
+
+    <h2>📞 Contact & Helpline</h2>
+
+    <p>
+        If you face any issue with your order,
+        feel free to reach us anytime.
+    </p>
+
+    <div class="contact-box">
+
+        <div class="contact-item">
+
+            <h3>📱 Phone Support</h3>
+
+            <p>+91 98765 43210</p>
+
+        </div>
+
+        <div class="contact-item">
+
+            <h3>💬 WhatsApp Support</h3>
+
+            <p>+91 98765 43210</p>
+
+            <a
+                href="https://wa.me/919876543210"
+                target="_blank"
+            >
+                Chat on WhatsApp
+            </a>
+
+        </div>
+
+        <div class="contact-item">
+
+            <h3>📧 Email Support</h3>
+
+            <p>support@yourrestaurant.com</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+    document.querySelectorAll("form").forEach(form => {
+
+        form.addEventListener("submit", () => {
+
+            localStorage.setItem(
+                "scrollPosition",
+                window.scrollY
+            );
+
+        });
+
+    });
+
+    window.onload = function () {
+
+        const scrollPosition =
+            localStorage.getItem("scrollPosition");
+
+        if (scrollPosition) {
+
+            window.scrollTo(
+                0,
+                scrollPosition
+            );
+
+            localStorage.removeItem(
+                "scrollPosition"
+            );
+
+        }
+
+    };
+
+</script>
+
+</body>
+</html>
